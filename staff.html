@@ -408,6 +408,26 @@
       .siat-stats-card { grid-template-columns: repeat(3,1fr); }
       .siat-subscribe__form { flex-direction: column; }
     }
+
+    /* Link card to the University's official staff directory (reuses the wide Head of Department card) */
+    .staff-card--link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .staff-card--link .staff-card__photo-placeholder { min-height: 220px; }
+    .staff-card--link .staff-card__body { align-items: flex-start; }
+    .staff-card--link .btn { margin-top: var(--sp-md); }
+    .staff-card--link:hover .btn--primary {
+      background: var(--clr-gold-dark);
+      box-shadow: var(--shadow-gold);
+    }
+    .staff-card--link:focus-visible {
+      outline: 3px solid var(--clr-gold);
+      outline-offset: 3px;
+    }
+    @media (max-width: 900px) {
+      .staff-card--link .staff-card__photo-placeholder { height: 140px; min-height: 0; }
+    }
   </style>
 </head>
 <body data-page="staff">
@@ -428,11 +448,6 @@
             data-cms-key="staff-hero-title" data-cms-type="text">
           Staff Profiles &amp; Student Representatives
         </h1>
-        <p class="page-hero__body" data-cms-key="staff-hero-body">
-          The academic and technical team driving DIAT&rsquo;s mission, together with
-          SIAT &mdash; the student body representing indigenous art and technology
-          at KNUST.
-        </p>
         <div class="page-hero__rule" aria-hidden="true"></div>
       </div>
     </section>
@@ -473,36 +488,20 @@
               data-cms-key="staff-academic-h2" data-cms-type="text">Academic Staff</h2>
           <div class="dept-section__rule" aria-hidden="true"></div>
         </header>
-        <div class="staff-grid" style="margin-top:var(--sp-xl)">
-          <!-- 8 academic staff cards — all CMS editable -->
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-FA-Clement_nynhgd.webp" alt="Lecturer profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac1-role" data-cms-type="text">Senior Lecturer</p><h3 class="staff-card__name" data-cms-key="staff-ac1-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac1-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac1-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-HA-Quaye_w7xmws.webp" alt="Lecturer profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac2-role" data-cms-type="text">Lecturer</p><h3 class="staff-card__name" data-cms-key="staff-ac2-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac2-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac2-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-Dr-K-Agyeman_hhekog.webp" alt="Lecturer profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac3-role" data-cms-type="text">Lecturer</p><h3 class="staff-card__name" data-cms-key="staff-ac3-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac3-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac3-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-Dr-Ansah_yxiibf.webp" alt="Lecturer profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac4-role" data-cms-type="text">Lecturer</p><h3 class="staff-card__name" data-cms-key="staff-ac4-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac4-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac4-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-Dr-Milliscent_n3cf4y.webp" alt="Lecturer profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac5-role" data-cms-type="text">Lecturer</p><h3 class="staff-card__name" data-cms-key="staff-ac5-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac5-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac5-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-B-Esuman_oc3mm9.webp" alt="Lecturer profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac6-role" data-cms-type="text">Lecturer</p><h3 class="staff-card__name" data-cms-key="staff-ac6-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac6-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac6-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-Dr-EE-Asmah_q01xa9.webp" alt="Lecturer profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac7-role" data-cms-type="text">Lecturer</p><h3 class="staff-card__name" data-cms-key="staff-ac7-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac7-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac7-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><div class="staff-card__photo-placeholder">&#128100;</div><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac6-role" data-cms-type="text">Teaching Assistant</p><h3 class="staff-card__name" data-cms-key="staff-ac6-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac6-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac6-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><div class="staff-card__photo-placeholder">&#128100;</div><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac7-role" data-cms-type="text">Teaching Assistant</p><h3 class="staff-card__name" data-cms-key="staff-ac7-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac7-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac7-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><div class="staff-card__photo-placeholder">&#128100;</div><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-ac8-role" data-cms-type="text">Research Fellow</p><h3 class="staff-card__name" data-cms-key="staff-ac8-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-ac8-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-ac8-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ TECHNICAL STAFF ══════════════════════════════════════════════════ -->
-    <section class="dept-section dept-section--white" aria-labelledby="technical-heading">
-      <div class="container">
-        <header class="dept-section__header">
-          <span class="dept-section__eyebrow">Technical Team</span>
-          <h2 class="dept-section__title" id="technical-heading"
-              data-cms-key="staff-tech-h2" data-cms-type="text">Technical Staff</h2>
-          <div class="dept-section__rule" aria-hidden="true"></div>
-        </header>
-        <div class="staff-grid" style="margin-top:var(--sp-xl)">
-          <article class="staff-card"><img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_400/diat-S-Lamoh_mkgej9.webp" alt="Technical Instructor profile photo" loading="lazy" draggable="false" oncontextmenu="return false"><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-tc1-role" data-cms-type="text">Technical Instructor — Clay</p><h3 class="staff-card__name" data-cms-key="staff-tc1-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-tc1-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-tc1-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><div class="staff-card__photo-placeholder">&#128100;</div><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-tc2-role" data-cms-type="text">Technical Instructor — Metal</p><h3 class="staff-card__name" data-cms-key="staff-tc2-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-tc2-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-tc2-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><div class="staff-card__photo-placeholder">&#128100;</div><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-tc3-role" data-cms-type="text">Technical Instructor — Wood</p><h3 class="staff-card__name" data-cms-key="staff-tc3-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-tc3-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-tc3-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
-          <article class="staff-card"><div class="staff-card__photo-placeholder">&#128100;</div><div class="staff-card__body"><p class="staff-card__role" data-cms-key="staff-tc4-role" data-cms-type="text">Department Administrator</p><h3 class="staff-card__name" data-cms-key="staff-tc4-name" data-cms-type="text">[Name]</h3><p class="staff-card__quals" data-cms-key="staff-tc4-quals" data-cms-type="text">[Qualifications]</p><a class="staff-card__email" data-cms-key="staff-tc4-email" data-cms-type="text" href="mailto:staff@knust.edu.gh">staff@knust.edu.gh</a></div></article>
+        <div class="staff-grid staff-grid--wide" style="margin-top:var(--sp-xl)">
+          <!-- Link to the University's official staff directory (replaces the placeholder staff cards) -->
+          <a class="staff-card staff-card--hod staff-card--link" href="https://irai.knust.edu.gh/people" target="_blank" rel="noopener noreferrer"
+             aria-label="Open the official staff directory on the KNUST website (opens in a new tab)">
+            <div class="staff-card__photo-placeholder" aria-hidden="true">&#128101;</div>
+            <div class="staff-card__body">
+              <p class="staff-card__role" data-cms-key="staff-directory-label" data-cms-type="text">KNUST Website</p>
+              <h3 class="staff-card__name" data-cms-key="staff-directory-title" data-cms-type="text">Official Staff Directory</h3>
+              <p class="staff-card__bio" data-cms-key="staff-directory-body">
+                Meet our faculty and staff, with full profiles, in the directory kept by the University.
+              </p>
+              <span class="btn btn--primary btn--md"><span data-cms-key="staff-directory-cta" data-cms-type="text">Open the Directory</span> <span aria-hidden="true">&#8599;</span></span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -584,7 +583,7 @@
             <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Secretary</span></div>
             <div class="siat-card__body">
               <h3 class="siat-card__name" data-cms-key="siat-s3-name" data-cms-type="text">[Name]</h3>
-              <p class="siat-card__role" data-cms-key="siat-s3-role" data-cms-type="text">General Secretary</p>
+              <p class="siat-card__role" data-cms-key="siat-s3-role" data-cms-type="text">Secretary</p>
               <p class="siat-card__year" data-cms-key="siat-s3-year" data-cms-type="text">Year [3] &middot; [Discipline]</p>
               <div class="siat-card__socials">
                 <a href="#" class="siat-card__social-link" data-cms-key="siat-s3-ig" data-cms-type="text">&#64; Instagram</a>
@@ -593,23 +592,10 @@
           </article>
 
           <article class="siat-card">
-            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Social</span></div>
-            <div class="siat-card__body">
-              <h3 class="siat-card__name" data-cms-key="siat-s4-name" data-cms-type="text">[Name]</h3>
-              <p class="siat-card__role" data-cms-key="siat-s4-role" data-cms-type="text">Social Media &amp; Communications</p>
-              <p class="siat-card__year" data-cms-key="siat-s4-year" data-cms-type="text">Year [2] &middot; [Discipline]</p>
-              <div class="siat-card__socials">
-                <a href="#" class="siat-card__social-link" data-cms-key="siat-s4-ig" data-cms-type="text">&#64; Instagram</a>
-                <a href="#" class="siat-card__social-link" data-cms-key="siat-s4-tt" data-cms-type="text">TikTok</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="siat-card">
-            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Exhibitions</span></div>
+            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Treasurer</span></div>
             <div class="siat-card__body">
               <h3 class="siat-card__name" data-cms-key="siat-s5-name" data-cms-type="text">[Name]</h3>
-              <p class="siat-card__role" data-cms-key="siat-s5-role" data-cms-type="text">Exhibitions &amp; Events Coordinator</p>
+              <p class="siat-card__role" data-cms-key="siat-s5-role" data-cms-type="text">Treasurer</p>
               <p class="siat-card__year" data-cms-key="siat-s5-year" data-cms-type="text">Year [4] &middot; [Discipline]</p>
               <div class="siat-card__socials">
                 <a href="#" class="siat-card__social-link" data-cms-key="siat-s5-ig" data-cms-type="text">&#64; Instagram</a>
@@ -618,10 +604,10 @@
           </article>
 
           <article class="siat-card">
-            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Welfare</span></div>
+            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Organizer</span></div>
             <div class="siat-card__body">
               <h3 class="siat-card__name" data-cms-key="siat-s6-name" data-cms-type="text">[Name]</h3>
-              <p class="siat-card__role" data-cms-key="siat-s6-role" data-cms-type="text">Welfare &amp; Community Officer</p>
+              <p class="siat-card__role" data-cms-key="siat-s6-role" data-cms-type="text">Organizer</p>
               <p class="siat-card__year" data-cms-key="siat-s6-year" data-cms-type="text">Year [2] &middot; [Discipline]</p>
               <div class="siat-card__socials">
                 <a href="#" class="siat-card__social-link" data-cms-key="siat-s6-email" data-cms-type="text">Email</a>
@@ -630,26 +616,13 @@
           </article>
 
           <article class="siat-card">
-            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Finance</span></div>
+            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Women&rsquo;s Commissioner</span></div>
             <div class="siat-card__body">
               <h3 class="siat-card__name" data-cms-key="siat-s7-name" data-cms-type="text">[Name]</h3>
-              <p class="siat-card__role" data-cms-key="siat-s7-role" data-cms-type="text">Financial Secretary</p>
+              <p class="siat-card__role" data-cms-key="siat-s7-role" data-cms-type="text">Women&rsquo;s Commissioner</p>
               <p class="siat-card__year" data-cms-key="siat-s7-year" data-cms-type="text">Year [3] &middot; [Discipline]</p>
               <div class="siat-card__socials">
                 <a href="#" class="siat-card__social-link" data-cms-key="siat-s7-email" data-cms-type="text">Email</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="siat-card">
-            <div class="siat-card__photo-wrap">&#127891;<span class="siat-card__student-badge">Tech</span></div>
-            <div class="siat-card__body">
-              <h3 class="siat-card__name" data-cms-key="siat-s8-name" data-cms-type="text">[Name]</h3>
-              <p class="siat-card__role" data-cms-key="siat-s8-role" data-cms-type="text">Digital &amp; Technology Rep</p>
-              <p class="siat-card__year" data-cms-key="siat-s8-year" data-cms-type="text">Year [3] &middot; [Discipline]</p>
-              <div class="siat-card__socials">
-                <a href="#" class="siat-card__social-link" data-cms-key="siat-s8-ig" data-cms-type="text">&#64; Instagram</a>
-                <a href="#" class="siat-card__social-link" data-cms-key="siat-s8-yt" data-cms-type="text">YouTube</a>
               </div>
             </div>
           </article>
