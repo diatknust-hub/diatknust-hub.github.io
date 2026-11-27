@@ -1,5 +1,18 @@
 [
   {
+    "id": "welcome-to-diat-2026",
+    "category": "About DIAT",
+    "title": "Welcome to the Department of Indigenous Art and Technology-DIAT",
+    "headline": "Welcome to the Department of Indigenous Art and Technology-DIAT",
+    "body": "A sunlit, under-a-minute tour of the Department of Indigenous Art and Technology at KNUST. Start at the signboard, rise over the rooftops, then move in close to the wall reliefs, garden sculptures and pottery.",
+    "date": "2026-11-27",
+    "hero_image": "https://res.cloudinary.com/diatknust/video/upload/so_43,q_auto,w_800/v1795765711/diat_Welcome_to_DIAT_qbyudh.jpg",
+    "youtube_id": "cloudinary",
+    "story_url": "community.html#welcome-to-diat",
+    "pinned": false,
+    "active": true
+  },
+  {
     "id": "final-year-mural-explained-2026",
     "category": "About DIAT",
     "title": "We Carved 6 Ghanaian Crafts into One Massive Wall Mural",
