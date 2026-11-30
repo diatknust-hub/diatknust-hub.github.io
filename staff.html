@@ -428,6 +428,29 @@
     @media (max-width: 900px) {
       .staff-card--link .staff-card__photo-placeholder { height: 140px; min-height: 0; }
     }
+
+    /* Head of Department card with a real photo: the photo keeps its own proportions at the top of a warm-tinted left
+       column, so a long biography does not stretch or crop it. The profile button sits under the biography.
+       Written as article.staff-card--hod on purpose: the Official Staff Directory link card (an <a>) shares the
+       staff-card--hod class and must look exactly as it did. */
+    article.staff-card--hod { background: var(--clr-earth); }
+    article.staff-card--hod .staff-card__body { background: var(--clr-white); }
+    article.staff-card--hod img.staff-card__photo {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 3 / 4;
+      border-radius: 0;
+      align-self: start;
+    }
+    article.staff-card--hod .staff-card__bio + .staff-card__bio { margin-top: 0; }
+    article.staff-card--hod .staff-card__profile-btn {
+      align-self: flex-start;
+      margin-top: var(--sp-xs);
+      margin-bottom: var(--sp-md);
+    }
+    @media (max-width: 900px) {
+      article.staff-card--hod img.staff-card__photo { max-width: 260px; margin-inline: auto; }
+    }
   </style>
 </head>
 <body data-page="staff">
@@ -463,14 +486,34 @@
         </header>
         <div class="staff-grid staff-grid--wide" style="margin-top:var(--sp-xl)">
           <article class="staff-card staff-card--hod">
-            <div class="staff-card__photo-placeholder" aria-label="HOD photo">&#128100;</div>
+            <img class="staff-card__photo" src="https://res.cloudinary.com/diatknust/image/upload/v1795773120/diat-hod-asubonteng_gc78k5.webp" alt="Dr. Kwabena Asubonteng, Head of Department" loading="lazy" draggable="false" oncontextmenu="return false">
             <div class="staff-card__body">
               <p class="staff-card__role" data-cms-key="hod-role" data-cms-type="text">Head of Department</p>
-              <h3 class="staff-card__name" data-cms-key="hod-name" data-cms-type="text">[Name &mdash; update via Admin]</h3>
-              <p class="staff-card__quals" data-cms-key="hod-quals" data-cms-type="text">[Qualifications]</p>
+              <h3 class="staff-card__name" data-cms-key="hod-name" data-cms-type="text">Dr. Kwabena Asubonteng</h3>
+              <p class="staff-card__quals" data-cms-key="hod-quals" data-cms-type="text">Ph.D. Art Education (KNUST) &middot; B.A. IRAI (KNUST) &middot; Certificate in Leather Studies (UK)</p>
               <p class="staff-card__bio" data-cms-key="hod-bio">
-                [Biography &mdash; click to edit in Admin Mode. Describe research interests, publications, and academic background.]
+                Dr. Kwabena Asubonteng is a Senior Lecturer in the Integrated Rural Art and Industry (IRAI) Section of
+                the Department of Industrial Art, Faculty of Art, College of Art and Built Environment in the Kwame
+                Nkrumah University of Science and Technology (KNUST), Kumasi, Ashanti, Ghana. He has a Ph.D. in Art
+                Education (KNUST, Kumasi), with a research focus on Leather Art. He also holds a Bachelor of Art in
+                IRAI (KNUST, Kumasi) and a Certificate in Leather Studies (UK). He researches Indigenous Leather Art,
+                Indigenous Leather Technology and Leatherwork Education, and promotes capacity building in leather
+                craft. He has a special interest in the promotion of standardisation in leather, leather artefacts and
+                related materials towards improving quality and sustainability. He also renders consultancy services
+                to visual artists, NGOs and art-related businesses. He is a motivational speaker in Art Education,
+                Leather Art Entrepreneurship and Capacity Building in Leather Crafts.
               </p>
+              <p class="staff-card__bio" data-cms-key="hod-bio-2">
+                He is currently the Head of the Department of Indigenous Art and Technology, KNUST, Kumasi, after
+                serving as Senior Hall Tutor at the Queen Elizabeth II Hall, KNUST, and as Head of Section of the then
+                Integrated Rural Art and Industry Programme at KNUST. In addition, he works as the Operations Manager
+                of the Asubonteng Bedrock Foundation, which provides healthcare support for people in rural
+                communities. He has mentored, and is still mentoring, young people in the University and senior high
+                institutions in Ghana. He loves community service, research and building good academic and
+                professional relationships with young men and women, in order to edge them on in life.
+              </p>
+              <a class="btn btn--primary btn--md staff-card__profile-btn" href="https://webapps.knust.edu.gh/staff/dirsearch/profile/summary/1fb8a08872c4.html#" target="_blank" rel="noopener noreferrer"
+                 aria-label="Read full profile of Dr. Kwabena Asubonteng on the KNUST website (opens in a new tab)"><span data-cms-key="hod-profile-cta" data-cms-type="text">Read Full Profile</span> <span aria-hidden="true">&#8599;</span></a>
               <a class="staff-card__email" data-cms-key="hod-email" data-cms-type="text"
                  href="mailto:hod@diat.knust.edu.gh">hod@diat.knust.edu.gh</a>
             </div>

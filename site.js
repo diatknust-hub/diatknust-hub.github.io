@@ -158,7 +158,7 @@
                 <a href="about.html#gallery-heading"  class="dept-nav__drop-link dept-nav__drop-link--sub" role="menuitem">&#128247; Department Photos</a>
                 <a href="contact.html"                class="dept-nav__drop-link dept-nav__drop-link--sub" role="menuitem">&#128222; Contact</a>
                 <div class="dept-nav__drop-divider" aria-hidden="true"></div>
-                <a href="https://irai.knust.edu.gh/people" target="_blank" rel="noopener noreferrer" class="dept-nav__drop-link dept-nav__drop-link--sub" role="menuitem">&#128100; Staff Directory<span class="sr-only"> (opens the KNUST website in a new tab)</span></a>
+                <a href="staff.html"                  class="dept-nav__drop-link dept-nav__drop-link--sub" role="menuitem">&#128100; Staff Directory</a>
               </div>
             </div>
           </li>
@@ -182,7 +182,7 @@
       <a href="programmes.html" class="dept-nav__drawer-link">Programmes</a>
       <a href="community.html"  class="dept-nav__drawer-link">Community &amp; Internship</a>
       <a href="about.html"      class="dept-nav__drawer-link">About DIAT</a>
-      <a href="https://irai.knust.edu.gh/people" target="_blank" rel="noopener noreferrer" class="dept-nav__drawer-link">Staff Directory<span class="sr-only"> (opens the KNUST website in a new tab)</span></a>
+      <a href="staff.html"      class="dept-nav__drawer-link">Staff &amp; Students</a>
       <!-- Archive -->
       <a href="archive.html" class="dept-nav__drawer-link">Digital Archive</a>
       <a href="contact.html"    class="dept-nav__drawer-link">Contact</a>
