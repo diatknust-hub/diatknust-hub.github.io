@@ -1,0 +1,18 @@
+{
+  "_help": "THE ANNIVERSARY PROGRAMME, shown beside the live stream card on the home page (What's Trending) and on the Community page. Each event needs a name and a when (month and year, written like January 2027). Events with the same when are grouped under one month. detail is optional: one short line under the name, such as a date, time or place.",
+  "_help2": "To add an event, copy one of the lines between the square brackets and change the words. Keep a comma after every line except the last one. Set active to false to hide the programme (the live stream card is not affected). note is an optional line shown under the list; leave it empty for none.",
+  "active": true,
+  "eyebrow": "Main activities",
+  "title": "Anniversary Programme",
+  "note": "",
+  "items": [
+    { "name": "Anniversary Launch & Gallery Commissioning", "when": "December 2026", "detail": "17 December, 10:00 AM, DIAT Compound" },
+    { "name": "Alumni and Stakeholder Hangout", "when": "January 2027" },
+    { "name": "Experience DIAT (Outreach)", "when": "February 2027" },
+    { "name": "Academic Symposia and Lectures", "when": "March 2027" },
+    { "name": "Anniversary Climax", "when": "March 2027" },
+    { "name": "Dinner and Fundraising Gala", "when": "March 2027" },
+    { "name": "50th Anniversary Grand Exhibition", "when": "March 2027" },
+    { "name": "Students' Innovation and Career Day", "when": "April 2027" }
+  ]
+}

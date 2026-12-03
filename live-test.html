@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Try the live stream first | DIAT KNUST</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- A private rehearsal page for the DIAT@50 live stream. It is not linked from the site, it is not counted in
+       Google Analytics, and nothing on it changes the real site. -->
+  <style>
+    :root { --indigo: #1a1a4e; --gold: #c9952a; --earth: #f5f0e8; --text: #1a1a1a; --muted: #52514e; --red: #c62828; --green: #1b7a3d; --amber: #9a6a00; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--earth); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 56px; }
+    .eyebrow { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin: .15em 0 .3em; font-size: 1.9rem; line-height: 1.2; color: var(--indigo); }
+    .lead { margin: 0 0 20px; color: var(--muted); }
+    .box { background: #fff; border-radius: 14px; padding: 20px; margin: 0 0 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .08); }
+    .box h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--indigo); }
+    .box h2.next { margin-top: 22px; }
+    label.field { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type=text] { width: 100%; padding: 12px 14px; border: 1.5px solid #cfc8b8; border-radius: 10px; font: inherit; background: #fff; color: inherit; }
+    input[type=text]:focus { outline: 3px solid rgba(201, 149, 42, .45); border-color: var(--gold); }
+    .msg { min-height: 1.5em; margin: 8px 0 0; font-size: .95rem; }
+    .msg.ok { color: var(--green); }
+    .msg.bad { color: var(--red); }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .choices label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+    .choices input { width: 20px; height: 20px; accent-color: var(--indigo); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--indigo); color: #fff; font-family: inherit; font-size: .95rem; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; }
+    .btn:hover { filter: brightness(1.15); }
+    .btn[aria-disabled=true] { background: #b9b6c8; cursor: not-allowed; pointer-events: none; }
+    .btn.small { min-height: 40px; padding: 0 16px; background: var(--gold); color: var(--indigo); }
+    details { margin-top: 14px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--indigo); }
+    .copy { display: flex; gap: 8px; margin-top: 8px; }
+    .copy input { flex: 1; min-width: 0; font-size: .8rem; }
+    ul.list { margin: 8px 0 0; padding: 0; list-style: none; }
+    ul.list li { position: relative; padding: 6px 0 6px 28px; border-top: 1px solid #eee7d8; }
+    ul.list li:first-child { border-top: 0; }
+    ul.list li::before { position: absolute; left: 0; top: 6px; width: 20px; text-align: center; font-weight: 700; }
+    ul.list li.ok::before { content: "\2713"; color: var(--green); }
+    ul.list li.bad::before { content: "\2717"; color: var(--red); }
+    ul.list li.warn::before { content: "!"; color: var(--amber); }
+    ul.list li.info::before { content: "\2022"; color: var(--muted); }
+    ul.list li.bad { color: var(--red); font-weight: 600; }
+    .tips ul { margin: 6px 0 0; padding-left: 20px; }
+    .tips li { margin: 4px 0; }
+    .back { margin-top: 24px; font-size: .9rem; }
+    .back a { color: var(--indigo); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">DIAT@50 launch</p>
+    <h1>Try the live stream first</h1>
+    <p class="lead">Paste a YouTube link, and see the card and the player the way visitors will. Only you see this. Nothing on the real site changes.</p>
+
+    <section class="box" aria-labelledby="h-try">
+      <h2 id="h-try">1. Paste a YouTube link</h2>
+      <label class="field" for="link">Any YouTube video or live stream link (or just the 11 letters and numbers after v= in it)</label>
+      <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...">
+      <p id="found" class="msg" aria-live="polite"></p>
+
+      <h2 class="next">2. Choose how it should look</h2>
+      <div class="choices" role="radiogroup" aria-label="How the card should look">
+        <label><input type="radio" name="st" value="live" checked> Live now</label>
+        <label><input type="radio" name="st" value="upcoming"> Upcoming</label>
+        <label><input type="radio" name="st" value="replay"> Replay</label>
+        <label><input type="radio" name="st" value="soon"> Coming soon</label>
+      </div>
+
+      <h2 class="next">3. Open it</h2>
+      <div class="buttons">
+        <a id="go-home" class="btn" target="_blank" rel="noopener" aria-disabled="true">Home page card &rarr;</a>
+        <a id="go-comm" class="btn" target="_blank" rel="noopener" aria-disabled="true">Community page section &rarr;</a>
+      </div>
+      <details>
+        <summary>Want to try it on your phone?</summary>
+        <p>Copy an address below, send it to yourself (WhatsApp works well) and open it on the phone, on mobile data as well as Wi-Fi.</p>
+        <div class="copy"><input id="addr-home" type="text" readonly aria-label="Home page test address"><button type="button" class="btn small" data-copy="addr-home">Copy</button></div>
+        <div class="copy"><input id="addr-comm" type="text" readonly aria-label="Community page test address"><button type="button" class="btn small" data-copy="addr-comm">Copy</button></div>
+      </details>
+    </section>
+
+    <section class="box" aria-labelledby="h-check">
+      <h2 id="h-check">Check the settings file</h2>
+      <p id="check-line" class="msg" aria-live="polite">Reading diat-live.json &hellip;</p>
+      <ul id="check-list" class="list"></ul>
+    </section>
+
+    <section class="box tips" aria-labelledby="h-tips">
+      <h2 id="h-tips">If something looks wrong</h2>
+      <ul>
+        <li>The player says &ldquo;Video unavailable&rdquo;: in YouTube Studio, open the stream, choose Edit, and under License tick <strong>Allow embedding</strong>. Visitors can still use the &ldquo;Open on YouTube&rdquo; button.</li>
+        <li>The home page card is not there: open the test address again, then scroll down to <strong>What&rsquo;s Trending</strong>. It is the first card.</li>
+        <li>You want to see the final page for visitors, not a test: use the real addresses without anything after the page name. The card follows diat-live.json.</li>
+      </ul>
+    </section>
+
+    <p class="back"><a href="index.html">&larr; Back to the DIAT KNUST Hub</a></p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (id) { return document.getElementById(id); };
+      var LIVE_HOURS = 6;
+
+      /* the same reading rules the live stream card uses */
+      function videoId(v) {
+        if (typeof v !== 'string') return '';
+        v = v.trim();
+        if (/^[A-Za-z0-9_\-]{11}$/.test(v)) return v;
+        var m = v.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|live\/|embed\/|shorts\/|v\/))([A-Za-z0-9_\-]{11})/i);
+        return m ? m[1] : '';
+      }
+      function parseWhen(s) {
+        if (typeof s !== 'string') return null;
+        var m = s.trim().match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::(\d{2}))?\s*(Z|[+\-]\d{2}:?\d{2})?$/i);
+        if (!m) return null;
+        var zone = m[4] ? (m[4].toUpperCase() === 'Z' ? 'Z' : m[4].replace(/^([+\-]\d{2}):?(\d{2})$/, '$1:$2')) : 'Z';
+        var t = Date.parse(m[1] + 'T' + m[2] + ':' + (m[3] || '00') + zone);
+        return isNaN(t) ? null : t;
+      }
+      function ghanaLabel(ms) {
+        try {
+          var d = new Date(ms);
+          var day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(d).replace(',', '');
+          var time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(d).replace(/\u202F/g, ' ');
+          return day + ', ' + time + ' GMT';
+        } catch (e) { return ''; }
+      }
+      var NAMES = { soon: 'Coming soon', upcoming: 'Upcoming', live: 'Live', replay: 'Replay' };
+
+      /* ---------------------------------------- 1-3: build the private test addresses */
+      var link = $('link'), found = $('found'), goHome = $('go-home'), goComm = $('go-comm');
+      function chosen() {
+        var r = document.querySelector('input[name="st"]:checked');
+        return r ? r.value : 'live';
+      }
+      function setGo(a, href) {
+        if (href) { a.setAttribute('href', href); a.removeAttribute('aria-disabled'); }
+        else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+      }
+      function absolute(href) {
+        try { return new URL(href, location.href).href; } catch (e) { return href; }
+      }
+      function update() {
+        var raw = link.value.trim();
+        var id = videoId(raw);
+        var q = id ? '?live_test=' + encodeURIComponent(id) + '&live_state=' + encodeURIComponent(chosen()) : '';
+        if (!raw) { found.className = 'msg'; found.textContent = ''; }
+        else if (!id) { found.className = 'msg bad'; found.textContent = 'That does not look like a YouTube link. Paste the whole link from YouTube\u2019s Share button, or just the 11 letters and numbers after v= in it.'; }
+        else { found.className = 'msg ok'; found.textContent = 'Found the video (code ' + id + ').'; }
+        var home = id ? 'index.html' + q + '#live-card' : '';
+        var comm = id ? 'community.html' + q + '#live-stream' : '';
+        setGo(goHome, home);
+        setGo(goComm, comm);
+        $('addr-home').value = home ? absolute(home) : '';
+        $('addr-comm').value = comm ? absolute(comm) : '';
+      }
+      link.addEventListener('input', update);
+      var radios = document.querySelectorAll('input[name="st"]');
+      for (var i = 0; i < radios.length; i++) radios[i].addEventListener('change', update);
+      var copyBtns = document.querySelectorAll('[data-copy]');
+      for (var j = 0; j < copyBtns.length; j++) {
+        copyBtns[j].addEventListener('click', function (e) {
+          var btn = e.currentTarget, box = $(btn.getAttribute('data-copy'));
+          if (!box.value) return;
+          var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(done, function () { box.select(); });
+          else { box.select(); try { document.execCommand('copy'); done(); } catch (err) { /* the address is selected: copy it by hand */ } }
+        });
+      }
+      update();
+
+      /* ---------------------------------------- the settings file check */
+      function stateNow(cfg, id, start, end, now) {
+        if (!id) return 'soon';
+        var forced = String(cfg.status || 'auto').toLowerCase();
+        if (NAMES[forced]) return forced;
+        if (start == null) return 'live';
+        if (now < start) return 'upcoming';
+        var until = (end != null && end > start) ? end : start + LIVE_HOURS * 3600000;
+        return now < until ? 'live' : 'replay';
+      }
+      function describe(cfg) {
+        var out = [], id = videoId(cfg.video_id), start = parseWhen(cfg.start), end = parseWhen(cfg.end);
+        var add = function (kind, text) { out.push({ kind: kind, text: text }); };
+        if (cfg.active === false) add('warn', 'The card is switched OFF (active is false), so visitors see nothing. Your test views above still work.');
+        else add('ok', 'The card is switched on.');
+        add('info', 'Title: ' + ((typeof cfg.title === 'string' && cfg.title.trim()) || 'DIAT@50 Anniversary Launch'));
+        if (!String(cfg.video_id || '').trim()) add('info', 'Video: none yet, so visitors see Coming soon.');
+        else if (!id) add('bad', 'Video: \u201C' + cfg.video_id + '\u201D is not a YouTube link or code. Paste the link from YouTube\u2019s Share button.');
+        else add('ok', 'Video code: ' + id);
+        if (String(cfg.start || '').trim()) {
+          if (start == null) add('bad', 'Start time \u201C' + cfg.start + '\u201D is not written like 2026-12-07T10:00 (year-month-day, a T, then hours:minutes in Ghana time).');
+          else {
+            var until = (end != null && end > start) ? end : start + LIVE_HOURS * 3600000;
+            add('ok', 'Start: ' + ghanaLabel(start) + '. The card says Upcoming before that, Live until ' + ghanaLabel(until) + ', then Replay.');
+          }
+        } else if (id) add('warn', 'There is no start time, so with a video link the card says Live straight away.');
+        var forced = String(cfg.status || 'auto').toLowerCase();
+        if (NAMES[forced]) add('warn', 'The badge is set by hand to \u201C' + NAMES[forced] + '\u201D (status), so it will not change by the clock. Use auto to let the clock do it.');
+        add('info', 'Right now visitors would see: ' + NAMES[stateNow(cfg, id, start, end, Date.now())] + '.');
+        if (cfg.poster) add(/^https:\/\//i.test(String(cfg.poster)) || !/^([a-z][a-z0-9+.\-]*:|\/\/)/i.test(String(cfg.poster)) ? 'ok' : 'bad', 'Poster picture: ' + cfg.poster + (/^https:\/\//i.test(String(cfg.poster)) || !/^([a-z][a-z0-9+.\-]*:|\/\/)/i.test(String(cfg.poster)) ? '' : ' (the link must start with https://, so the logo is used instead)'));
+        return out;
+      }
+      function show(items) {
+        var ul = $('check-list');
+        ul.textContent = '';
+        items.forEach(function (it) {
+          var li = document.createElement('li');
+          li.className = it.kind;
+          li.textContent = it.text;
+          ul.appendChild(li);
+        });
+      }
+
+      var line = $('check-line');
+      fetch('diat-live.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(function (txt) {
+          var cfg;
+          try { cfg = JSON.parse(txt); }
+          catch (e) {
+            line.className = 'msg bad';
+            line.textContent = 'The settings file has a mistake, so the card will NOT show for visitors. It is usually a missing comma or a missing quote mark. Open diat-live.json on GitHub: the editor marks the line with the mistake in red. (' + e.message + ')';
+            return;
+          }
+          if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) {
+            line.className = 'msg bad';
+            line.textContent = 'The settings file is not in the expected shape, so the card will NOT show. It must start with { and end with }.';
+            return;
+          }
+          var items = describe(cfg);
+          var bad = items.filter(function (x) { return x.kind === 'bad'; }).length;
+          line.className = 'msg ' + (bad ? 'bad' : 'ok');
+          line.textContent = bad ? 'The file can be read, but ' + bad + (bad === 1 ? ' thing needs' : ' things need') + ' fixing (marked below).' : 'The file can be read and nothing needs fixing.';
+          show(items);
+        })
+        .catch(function (err) {
+          line.className = 'msg bad';
+          line.textContent = 'Could not read diat-live.json (' + err.message + '). Open this page from the website address, not from a file on your computer.';
+        });
+    })();
+  </script>
+</body>
+</html>
