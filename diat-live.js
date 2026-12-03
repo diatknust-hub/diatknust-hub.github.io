@@ -88,12 +88,11 @@
     '.diat-live-meta .diat-live-local{margin-top:2px;font-size:.9rem;color:var(--clr-text-secondary,#52514e)}',
     '.diat-live-meta .diat-live-note{margin-top:var(--sp-sm,12px);line-height:1.6;color:var(--clr-text-secondary,#52514e)}',
 
-    /* the YouTube / Instagram buttons (same two the old card had) */
+    /* the YouTube button */
     '.diat-live-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:var(--sp-md,16px)}',
     '.diat-live-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:999px;border:0;font:700 .85rem/1 var(--ff-body,system-ui,sans-serif);text-decoration:none;color:#fff;cursor:pointer;transition:filter .16s}',
     '.diat-live-pill:hover{filter:brightness(1.12)}',
     '.diat-live-pill--yt{background:#c00}',
-    '.diat-live-pill--ig{background:linear-gradient(135deg,#c72a63,#7a35a8)}',
 
     /* the anniversary programme: a card in the What's Trending row, and a panel beside the video on the Community page */
     '.diat-prog-card .diat-prog-media{display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;padding:14px 16px 12px;color:#fff;background:linear-gradient(155deg,#0e6a37 0%,#0a4a28 58%,#073a1f 100%)}',
@@ -259,7 +258,6 @@
       poster: webUrl(cfg.poster),
       note: typeof cfg.note === 'string' ? cfg.note.trim() : '',
       youtube: webUrl(cfg.youtube).indexOf('https://') === 0 ? webUrl(cfg.youtube) : '',
-      instagram: webUrl(cfg.instagram).indexOf('https://') === 0 ? webUrl(cfg.instagram) : '',
       test: false,                 /* a private test view (see testRequest) */
       state: 'soon',
       views: []
@@ -318,7 +316,6 @@
     if (ctx.watchUrl) yt = pill('diat-live-pill--yt', ctx.watchUrl, '\u25BA ' + watchLabel);
     else if (ctx.youtube) yt = pill('diat-live-pill--yt', ctx.youtube, '\u25BA YouTube');
     if (yt) wrap.appendChild(yt);
-    if (ctx.instagram) wrap.appendChild(pill('diat-live-pill--ig', ctx.instagram, 'Instagram'));
     return wrap;
   }
 
