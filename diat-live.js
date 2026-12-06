@@ -31,6 +31,7 @@
 
   var CONFIG_URL = 'diat-live.json';
   var PROGRAMME_URL = 'diat-programme.json';
+  var UPDATES_URL = 'diat-updates.json';
   var POSTER_URL = 'diat-live-poster.webp';          /* the launch poster, used unless diat-live.json names another picture */
   var POSTER_ALT = 'DIAT Anniversary Launch and Gallery Commissioning, 17 December 2026, 10 AM, DIAT Compound. Theme: 50 Years of Indigenous Innovation: Honouring Heritage, Inspiring the Future.';
   var DEFAULT_TITLE = 'DIAT@50 Anniversary Launch';
@@ -117,8 +118,8 @@
     '.diat-prog__when{box-sizing:border-box;align-self:start;width:54px;min-height:46px;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--clr-indigo,#1a1a4e);color:#fff;text-align:center;overflow-wrap:anywhere;font:700 .66rem/1.2 var(--ff-body,system-ui,sans-serif)}',
     '.diat-prog__mon{font:800 .82rem/1 var(--ff-body,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase}',
     '.diat-prog__yr{font:600 .62rem/1 var(--ff-body,system-ui,sans-serif);opacity:.75}',
-    '.diat-prog__group--first .diat-prog__when{background:var(--clr-gold,#c9952a);color:var(--clr-indigo,#1a1a4e)}',
-    '.diat-prog__group--first .diat-prog__yr{opacity:.85}',
+    '.diat-prog__group--now .diat-prog__when{background:var(--clr-gold,#c9952a);color:var(--clr-indigo,#1a1a4e)}',
+    '.diat-prog__group--now .diat-prog__yr{opacity:.85}',
     '.diat-prog__items{display:flex;flex-direction:column;justify-content:center;gap:9px;min-height:46px;min-width:0}',
     '.diat-prog__name{display:block;overflow-wrap:anywhere;font:700 .95rem/1.35 var(--ff-body,system-ui,sans-serif);color:var(--clr-text-primary,#141414)}',
     '.diat-prog__detail{display:block;overflow-wrap:anywhere;margin-top:2px;font:500 .8rem/1.4 var(--ff-body,system-ui,sans-serif);color:var(--clr-text-secondary,#52514e)}',
@@ -566,6 +567,24 @@
   }
 
   /* the panel on the Community page: one row per month, with that month's events beside it */
+  /* Which month is highlighted (the gold chip): the current month, or the next month that has something in it.
+     It moves on by itself when a new month starts (Ghana time is GMT). After the last month nothing is highlighted.
+     If no month can be read from the dates (written some other way), the first one stays highlighted as before. */
+  var MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+  function highlightedGroup(p, nowMs) {
+    var d = new Date(nowMs), nowKey = d.getUTCFullYear() * 12 + d.getUTCMonth();
+    var best = -1, bestKey = 0, any = false;
+    for (var i = 0; i < p.groups.length; i++) {
+      var g = p.groups[i], m = g.mon ? MONTHS.indexOf(g.mon.toLowerCase()) : -1;
+      if (m < 0) continue;
+      any = true;
+      var key = parseInt(g.year, 10) * 12 + m;
+      if (key >= nowKey && (best < 0 || key < bestKey)) { best = i; bestKey = key; }
+    }
+    return any ? best : 0;
+  }
+
   function programmePanel(p, bare) {
     var box = el('section', 'diat-prog' + (bare ? ' diat-prog--bare' : ''));
     box.id = 'anniversary-programme';
@@ -577,9 +596,10 @@
     head.appendChild(h3);
     box.appendChild(head);
     var list = el('ol', 'diat-prog__list');
+    var hi = highlightedGroup(p, Date.now());
     for (var i = 0; i < p.groups.length; i++) {
       var g = p.groups[i];
-      var li = el('li', 'diat-prog__group' + (i === 0 ? ' diat-prog__group--first' : ''));
+      var li = el('li', 'diat-prog__group' + (i === hi ? ' diat-prog__group--now' : ''));
       var chip = el('span', 'diat-prog__when');
       if (g.mon) {
         chip.appendChild(el('span', 'diat-prog__mon', g.mon));
@@ -818,8 +838,59 @@
     return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
 
+  /* ------------------------------------------ Community page: stories in date order
+     The stories on community.html are separate blocks in the page file. Each one is matched to its entry in diat-updates.json
+     (the entry's story_url ends in #the-block's-id), and the blocks are then shown newest first, the same way the Home page
+     row is sorted (pinned first, then by date). A story added later with an older date therefore slots into the right place,
+     wherever it was pasted in the file. A block with no matching dated entry keeps the place it has in the file.
+     Nothing is moved or reloaded: when the order needs changing the blocks are re-ordered on screen only. */
+  function storyKey(item) {
+    var t = Date.parse(item && item.date);
+    return isNaN(t) ? null : t;
+  }
+
+  function orderStories(items) {
+    var main = document.getElementById('main-content');
+    if (!main || !Array.isArray(items)) return;
+    var info = {}, i;
+    for (i = 0; i < items.length; i++) {
+      var it = items[i], url = it && typeof it.story_url === 'string' ? it.story_url : '';
+      var h = url.indexOf('#');
+      if (h < 0 || !/(^|\/)community\.html$/.test(url.slice(0, h)) && url.slice(0, h) !== '') continue;
+      var id = url.slice(h + 1), key = storyKey(it);
+      if (id && key !== null && !info[id]) info[id] = { key: key, pinned: !!it.pinned, at: i };
+    }
+    var kids = main.children, slots = [], blocks = [];
+    for (i = 0; i < kids.length; i++) {
+      if (kids[i].tagName === 'SECTION' && kids[i].id && info[kids[i].id]) { slots.push(i); blocks.push(kids[i]); }
+    }
+    if (blocks.length < 2) return;
+    var sorted = blocks.slice().sort(function (a, b) {
+      var x = info[a.id], y = info[b.id];
+      if (x.pinned !== y.pinned) return x.pinned ? -1 : 1;
+      return (y.key - x.key) || (blocks.indexOf(a) - blocks.indexOf(b));      /* same date: the order in the page file */
+    });
+    var same = true;
+    for (i = 0; i < blocks.length; i++) if (sorted[i] !== blocks[i]) same = false;
+    if (same) return;                                                 /* already in date order: leave the page exactly as it is */
+    main.style.display = 'flex';
+    main.style.flexDirection = 'column';
+    for (i = 0; i < kids.length; i++) kids[i].style.order = String(i);
+    for (i = 0; i < sorted.length; i++) sorted[i].style.order = String(slots[i]);
+    var target = null;
+    try { target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (e) { /* a badly written link: nothing to jump to */ }
+    if (target && info[target.id]) land(target);                      /* a link to one story: go to where that story is now */
+  }
+
   function boot() {
     if (!document.getElementById('updates-feed-layout') && !document.getElementById('diat-live-slot')) return;
+    if (document.getElementById('diat-live-slot')) {
+      try {
+        load(UPDATES_URL).then(orderStories).catch(function (err) {
+          if (window.console && console.warn) console.warn('DIAT stories: could not put them in date order (' + err + ')');
+        });
+      } catch (e) { /* an old browser without fetch: the stories stay in the order of the page file */ }
+    }
     function warn(what) {
       return function (err) {
         if (window.console && console.warn) console.warn('DIAT live stream: ' + what + ' could not be used (' + err + ')');
