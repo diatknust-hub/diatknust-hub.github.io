@@ -78,7 +78,9 @@
     '.diat-live-band .diat-live-img{display:block;width:100%;height:100%;object-fit:cover}',
     '.diat-live-stage iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}',
     '.diat-live-band .diat-live-badge{top:16px;left:16px;padding:6px 13px;font-size:.78rem}',
-    '.diat-live-band .diat-live-count{font-variant-numeric:tabular-nums}',
+    '.diat-live-band .dept-section__title{margin:0;font-family:"LatoBlack","Lato",sans-serif!important;font-size:1.45rem;font-weight:700;line-height:1.2;letter-spacing:normal;color:var(--clr-indigo,#1a1a4e);scroll-margin-top:calc(var(--nav-height,68px) + 24px)}',   /* same look as "Anniversary Programme"; a link ending in #live-stream stops with this line just below the sticky menu bar */
+    '.diat-live-band .dept-section__eyebrow{margin:12px 0 0}',                                       /* the line under the title: the countdown, or Coming soon / Live now / Watch again */
+    '.diat-live-band .diat-live-count{font-family:"LatoRegular","Lato",sans-serif;font-size:var(--fs-2xl);font-weight:700;line-height:var(--lh-heading);letter-spacing:var(--ls-tight);text-transform:none;text-wrap:balance;font-variant-numeric:tabular-nums}',   /* same font and size as the title used to have */
     '.diat-live-count__u{white-space:nowrap}',
     '.diat-live-cta{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font:700 .95rem/1 var(--ff-body,system-ui,sans-serif);background:var(--clr-gold,#c9952a);color:var(--clr-indigo,#1a1a4e);box-shadow:0 4px 14px rgba(0,0,0,.3)}',
     'a.diat-live-poster:hover .diat-live-cta{filter:brightness(1.07)}',
@@ -153,7 +155,7 @@
     '.diat-live-cta span + span{display:none}',
     '.diat-live-band .diat-live-badge{top:10px;left:10px;padding:5px 10px;font-size:.66rem}',
     '.diat-live-when--band{font-size:1rem}',
-    '.diat-live-band .diat-live-count{font-size:.7rem;letter-spacing:.06em}',
+    '.diat-live-band .dept-section__title{font-size:1.28rem}',
     '.diat-live-dlg__foot .diat-live-actions{justify-content:flex-start}',
     '.diat-prog{padding:22px 18px 20px}',
     '.diat-prog__title{font-size:1.28rem}',
@@ -314,7 +316,7 @@
     box.setAttribute('role', 'timer');
     box.textContent = '';
     for (var i = 0; i < 4; i++) {
-      if (i) box.appendChild(el('span', 'diat-live-count__sep', ' : '));
+      if (i) box.appendChild(el('span', 'diat-live-count__sep', '\u00A0: '));
       var u = el('span', 'diat-live-count__u');
       u.appendChild(el('span', 'diat-live-count__n'));
       u.appendChild(el('span', 'diat-live-count__l'));
@@ -421,9 +423,7 @@
 
   function cardView(ctx) {
     var a = el('a', 'updates-feed__card diat-live-card');
-    var href = ctx.watchUrl || ctx.youtube;
-    if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    if (ctx.id && CAN_DIALOG) a.setAttribute('aria-haspopup', 'dialog');
+    a.href = 'community.html' + (ctx.test ? location.search : '') + '#live-stream';      /* the private test view carries its test settings to the Community page */
 
     var media = el('div', 'updates-feed__card-media diat-live-media');
     var img = pictureEl(ctx, 280, 210, true, function () { refresh(ctx); });
@@ -440,12 +440,6 @@
     a.appendChild(cat);
     a.appendChild(title);
     a.appendChild(line);
-
-    a.addEventListener('click', function (e) {
-      if (!ctx.id || !CAN_DIALOG || !plainClick(e)) return;      /* otherwise the link simply opens YouTube in a new tab */
-      e.preventDefault();
-      openPlayer(ctx);
-    });
 
     return {
       el: a,
@@ -621,8 +615,8 @@
     h2.id = 'diat-live-band-h';
     var rule = el('div', 'dept-section__rule');
     rule.setAttribute('aria-hidden', 'true');
-    head.appendChild(eyebrow);
     head.appendChild(h2);
+    head.appendChild(eyebrow);
     head.appendChild(rule);
     wrap.appendChild(head);
 
@@ -676,6 +670,7 @@
     var tick = null;
     var view = {
       el: sec,
+      title: h2,
       panel: panel,
       update: function () {
         if (!ctx) {                                      /* the live stream is switched off: the programme stands alone */
@@ -722,7 +717,7 @@
     view.update();
     slot.appendChild(view.el);
     if (view.panel && location.hash === '#anniversary-programme') land(view.panel);
-    else if (ctx && location.hash === '#live-stream') land(view.el);
+    else if (ctx && location.hash === '#live-stream') land(view.title);
   }
 
 
