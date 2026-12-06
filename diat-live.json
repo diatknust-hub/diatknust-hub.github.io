@@ -1,11 +1,11 @@
 {
-  "_help": "HOW TO GO LIVE: (1) video_id = paste the YouTube link of the live stream, or just the 11 letters and numbers after v= in it. (2) start = the start time in Ghana time, written like 2026-12-07T10:00 (that means 10:00 AM). (3) Save. The card then changes by itself: Upcoming, then Live, then Replay. Set active to false to hide it on both pages.",
+  "_help": "HOW TO GO LIVE: (1) video_id = paste the YouTube link of the live stream, or just the 11 letters and numbers after v= in it. (2) start = the start time in Ghana time, written like 2026-12-07T10:00 (that means 10:00 AM). Before you add the video link, this same time runs the countdown on the Community page. (3) Save. The card then changes by itself: Upcoming, then Live, then Replay. Set active to false to hide it on both pages.",
   "_help2": "OPTIONAL: end = end time, same style as start. status = soon, upcoming, live or replay, to force the badge by hand (auto does it by the clock). poster = link to a picture; leave empty to use the launch poster. note = one line of text shown under the player on the Community page.",
   "_help3": "TEST FIRST: open live-test.html on the site, paste any YouTube link and see how the card looks. Only you see it and nothing on the site changes. It also checks this file for mistakes.",
   "active": true,
   "title": "DIAT@50 Anniversary Launch",
   "video_id": "",
-  "start": "",
+  "start": "2026-12-17T10:00",
   "end": "",
   "status": "auto",
   "poster": "",

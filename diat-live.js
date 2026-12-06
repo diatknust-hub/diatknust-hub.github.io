@@ -38,7 +38,7 @@
   var LOOKAHEAD_MS = 36 * 3600000;    /* the page flips the badge by itself only if the change is within 36 hours */
 
   var TEXT = {
-    soon:     { badge: 'Coming soon', eyebrow: 'Coming soon',     cta: '',             note: 'The live stream link will appear here soon.' },
+    soon:     { badge: 'Coming soon', eyebrow: 'Coming soon',     cta: 'Watch live',   note: '' },
     upcoming: { badge: 'Upcoming',    eyebrow: 'Live on YouTube', cta: 'Watch here',   note: 'Watch it live right here on this page, or on our YouTube channel.' },
     live:     { badge: 'Live',        eyebrow: 'Live now',        cta: 'Watch live',   note: 'We are live now. Join us right here.' },
     replay:   { badge: 'Replay',      eyebrow: 'Watch again',     cta: 'Watch replay', note: 'Missed it? Watch the full recording.' }
@@ -78,9 +78,10 @@
     '.diat-live-band .diat-live-img{display:block;width:100%;height:100%;object-fit:cover}',
     '.diat-live-stage iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}',
     '.diat-live-band .diat-live-badge{top:16px;left:16px;padding:6px 13px;font-size:.78rem}',
+    '.diat-live-band .diat-live-count{font-variant-numeric:tabular-nums}',
+    '.diat-live-count__u{white-space:nowrap}',
     '.diat-live-cta{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font:700 .95rem/1 var(--ff-body,system-ui,sans-serif);background:var(--clr-gold,#c9952a);color:var(--clr-indigo,#1a1a4e);box-shadow:0 4px 14px rgba(0,0,0,.3)}',
     'a.diat-live-poster:hover .diat-live-cta{filter:brightness(1.07)}',
-    '.diat-live--soon .diat-live-cta{display:none}',
     '.diat-live-meta{max-width:680px;margin:var(--sp-lg,24px) auto 0;text-align:center}',
     '.diat-live-meta p{margin:0}',
     '.diat-live-meta p:empty{display:none}',
@@ -152,6 +153,7 @@
     '.diat-live-cta span + span{display:none}',
     '.diat-live-band .diat-live-badge{top:10px;left:10px;padding:5px 10px;font-size:.66rem}',
     '.diat-live-when--band{font-size:1rem}',
+    '.diat-live-band .diat-live-count{font-size:.7rem;letter-spacing:.06em}',
     '.diat-live-dlg__foot .diat-live-actions{justify-content:flex-start}',
     '.diat-prog{padding:22px 18px 20px}',
     '.diat-prog__title{font-size:1.28rem}',
@@ -302,6 +304,35 @@
     return ctx.start == null ? '' : ghanaLabel(ctx.start);
   }
 
+  /* The countdown that takes the place of "Coming soon" above the title: 12 Days : 23 Hours : 12 Mins : 37 Secs.
+     It counts down to the start time in diat-live.json and goes back to "Coming soon" if that time passes before a video is added. */
+  var COUNT_UNITS = [['Day', 'Days'], ['Hour', 'Hours'], ['Min', 'Mins'], ['Sec', 'Secs']];
+
+  function countdownBuild(box) {
+    if (box.classList.contains('diat-live-count')) return;
+    box.classList.add('diat-live-count');
+    box.setAttribute('role', 'timer');
+    box.textContent = '';
+    for (var i = 0; i < 4; i++) {
+      if (i) box.appendChild(el('span', 'diat-live-count__sep', ' : '));
+      var u = el('span', 'diat-live-count__u');
+      u.appendChild(el('span', 'diat-live-count__n'));
+      u.appendChild(el('span', 'diat-live-count__l'));
+      box.appendChild(u);
+    }
+  }
+
+  function countdownPaint(box, start) {
+    var left = Math.max(0, Math.ceil((start - Date.now()) / 1000));
+    var v = [Math.floor(left / 86400), Math.floor(left % 86400 / 3600), Math.floor(left % 3600 / 60), left % 60];
+    var ns = box.querySelectorAll('.diat-live-count__n'), ls = box.querySelectorAll('.diat-live-count__l');
+    for (var i = 0; i < 4; i++) {
+      ns[i].textContent = (i && v[i] < 10 ? '0' : '') + v[i];
+      ls[i].textContent = ' ' + COUNT_UNITS[i][v[i] === 1 ? 0 : 1];
+    }
+    return left > 0;
+  }
+
   function pill(cls, href, text) {
     var a = el('a', 'diat-live-pill ' + cls, text);
     a.href = href;
@@ -314,7 +345,7 @@
     var wrap = el('div', 'diat-live-actions');
     var yt = null;
     if (ctx.watchUrl) yt = pill('diat-live-pill--yt', ctx.watchUrl, '\u25BA ' + watchLabel);
-    else if (ctx.youtube) yt = pill('diat-live-pill--yt', ctx.youtube, '\u25BA YouTube');
+    else if (ctx.youtube) yt = pill('diat-live-pill--yt', ctx.youtube, '\u25BA Watch on YouTube');
     if (yt) wrap.appendChild(yt);
     return wrap;
   }
@@ -382,7 +413,7 @@
 
   /* ---------------------------------------------- the card (home page row) */
   function cardLine(ctx) {
-    if (ctx.state === 'soon') return whenText(ctx) || (ctx.youtube ? 'Follow us on YouTube' : 'Stream link coming soon');
+    if (ctx.state === 'soon') return ctx.youtube ? 'Follow us on YouTube' : (whenText(ctx) || 'Stream link coming soon');
     if (ctx.state === 'upcoming') return whenText(ctx) || 'Watch here';
     if (ctx.state === 'live') return 'Watch now';
     return 'Watch the replay';
@@ -642,7 +673,8 @@
     wrap.appendChild(grid);
     sec.appendChild(wrap);
 
-    return {
+    var tick = null;
+    var view = {
       el: sec,
       panel: panel,
       update: function () {
@@ -653,17 +685,35 @@
         }
         var s = ctx.state, T = TEXT[s];
         sec.className = 'dept-section dept-section--earth diat-live-band diat-live--' + s;
-        eyebrow.textContent = T.eyebrow + (ctx.test ? ' - test view' : '');
+        clearTimeout(tick);
+        tick = null;
+        var cd = (s === 'soon' || s === 'upcoming') && ctx.start != null && ctx.start > Date.now();      /* before the start time, the line above the title is the countdown */
+        var cdSoon = cd && s === 'soon';                                            /* no video yet: the countdown also takes the place of the "Coming soon" badge and the date line */
+        if (cd) {
+          countdownBuild(eyebrow);
+          var step = function () {
+            if (!countdownPaint(eyebrow, ctx.start)) { tick = null; refresh(ctx); return; }
+            var r = (ctx.start - Date.now()) % 1000;
+            tick = setTimeout(step, (r <= 0 ? 1000 : r) + 20);
+          };
+          step();
+        } else {
+          eyebrow.classList.remove('diat-live-count');
+          eyebrow.removeAttribute('role');
+          eyebrow.textContent = T.eyebrow + (ctx.test ? ' - test view' : '');
+        }
         h2.textContent = ctx.title;
         setPicture(img, ctx);
         badge.txt.textContent = T.badge;
+        badge.el.style.display = cdSoon ? 'none' : '';
         ctaTxt.textContent = T.cta;
         if (ctx.id) poster.setAttribute('aria-label', T.cta + ': ' + ctx.title);
-        when.textContent = whenText(ctx);
-        local.textContent = (s !== 'replay' && ctx.start != null && localLabel(ctx.start)) ? 'Your time: ' + localLabel(ctx.start) : '';
+        when.textContent = cdSoon ? '' : whenText(ctx);                  /* the poster and the countdown already say it */
+        local.textContent = (!cdSoon && s !== 'replay' && ctx.start != null && localLabel(ctx.start)) ? 'Your time: ' + localLabel(ctx.start) : '';
         note.textContent = ctx.test ? 'Test view: only you can see this. Nothing has been changed on the site.' : (ctx.note || T.note);
       }
     };
+    return view;
   }
 
   function mountBand(slot, ctx, prog) {
