@@ -3,17 +3,17 @@
  * Puts the YouTube live stream on two pages of the site:
  *   - index.html      a card at the front of the "What's Trending" row
  *   - community.html  a Live Stream section just under the page heading
- * and, next to it on both pages, the anniversary programme:
+ * and, right after it on both pages, the anniversary programme:
  *   - index.html      a second card, right after the live card
- *   - community.html  a panel beside the video (under it on a phone)
+ *   - community.html  stacked under the speakers card (below Watch on YouTube)
  *
  * The live stream comes from diat-live.json (video link, start time,
  * poster picture and so on), so going live is a one-file edit.
  * The programme comes from diat-programme.json. Each file works on its own:
  * if one is missing, switched off or broken, only its part is left out and
  * the rest of the page is not affected.
- * The picture on the live card is the launch poster (diat-live-poster.webp)
- * unless diat-live.json names another picture.
+ * The picture on the live card is loaded from Cloudinary
+ * (IMG-20261210-WA0003_toko6t) unless diat-live.json names another picture.
  *
  * What the visitor sees changes by itself with the clock:
  *   no video link yet  ->  COMING SOON
@@ -32,8 +32,10 @@
   var CONFIG_URL = 'diat-live.json';
   var PROGRAMME_URL = 'diat-programme.json';
   var UPDATES_URL = 'diat-updates.json';
-  var POSTER_URL = 'diat-live-poster.webp';          /* the launch poster, used unless diat-live.json names another picture */
+  var POSTER_URL = 'https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_1600/IMG-20261210-WA0003_toko6t.jpg';          /* the launch poster on Cloudinary, used unless diat-live.json names another picture */
   var POSTER_ALT = 'DIAT Anniversary Launch and Gallery Commissioning, 17 December 2026, 10 AM, DIAT Compound. Theme: 50 Years of Indigenous Innovation: Honouring Heritage, Inspiring the Future.';
+  var SPEAKERS_URL = 'https://res.cloudinary.com/diatknust/image/upload/q_auto,f_auto,w_1600/IMG-20261210-WA0002_wspnmc.jpg';
+  var SPEAKERS_CAPTION = 'Special Guests and Keynote Speakers';
   var DEFAULT_TITLE = 'DIAT@50 Anniversary Launch';
   var LIVE_HOURS = 6;                 /* how long after the start the badge says LIVE, if no end time is given */
   var LOOKAHEAD_MS = 36 * 3600000;    /* the page flips the badge by itself only if the change is within 36 hours */
@@ -118,22 +120,30 @@
     '.diat-prog__when{box-sizing:border-box;align-self:start;width:54px;min-height:46px;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--clr-indigo,#1a1a4e);color:#fff;text-align:center;overflow-wrap:anywhere;font:700 .66rem/1.2 var(--ff-body,system-ui,sans-serif)}',
     '.diat-prog__mon{font:800 .82rem/1 var(--ff-body,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase}',
     '.diat-prog__yr{font:600 .62rem/1 var(--ff-body,system-ui,sans-serif);opacity:.75}',
-    '.diat-prog__group--now .diat-prog__when{background:var(--clr-gold,#c9952a);color:var(--clr-indigo,#1a1a4e)}',
-    '.diat-prog__group--now .diat-prog__yr{opacity:.85}',
     '.diat-prog__items{display:flex;flex-direction:column;justify-content:center;gap:9px;min-height:46px;min-width:0}',
     '.diat-prog__name{display:block;overflow-wrap:anywhere;font:700 .95rem/1.35 var(--ff-body,system-ui,sans-serif);color:var(--clr-text-primary,#141414)}',
     '.diat-prog__detail{display:block;overflow-wrap:anywhere;margin-top:2px;font:500 .8rem/1.4 var(--ff-body,system-ui,sans-serif);color:var(--clr-text-secondary,#52514e)}',
     '.diat-prog__note{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(0,0,0,.08);font:500 .82rem/1.5 var(--ff-body,system-ui,sans-serif);color:var(--clr-text-secondary,#52514e)}',
     '.diat-prog--bare{max-width:720px;margin:var(--sp-xl,32px) auto 0}',
     '.diat-prog--bare .diat-prog__head{display:none}',
-    '.diat-live-grid--two{margin-top:var(--sp-xl,32px)}',
-    '.diat-live-grid--two .diat-live-stage{margin-top:0}',
-    '.diat-live-grid--two .diat-prog{width:100%;max-width:960px;margin:var(--sp-lg,24px) auto 0}',
-    '@media (min-width:1040px){',
-    '.diat-live-grid--two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--sp-xl,32px);align-items:stretch}',
-    '.diat-live-grid--two .diat-live-stage{max-width:none;margin:0}',
-    '.diat-live-grid--two .diat-prog{width:auto;max-width:none;margin:0}',
-    '}',
+    '.diat-live-grid{margin-top:var(--sp-xl,32px)}',
+    '.diat-live-grid .diat-live-stage{margin-top:0}',
+    '.diat-live-grid .diat-prog{width:100%;max-width:960px;margin:var(--sp-xl,32px) auto 0}',
+
+    /* the speakers & special guests card directly under Watch on YouTube */
+    '.diat-live-speakers{max-width:960px;margin:var(--sp-xl,32px) auto 0;text-align:center}',
+    '.diat-live-speakers__card{display:block;width:100%;padding:0;border:0;border-radius:var(--radius-lg,16px);overflow:hidden;background:#0a4a28;box-shadow:0 16px 40px rgba(0,0,0,.22);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}',
+    '.diat-live-speakers__card:hover{transform:translateY(-2px);box-shadow:0 20px 46px rgba(0,0,0,.28)}',
+    '.diat-live-speakers__card:focus-visible{outline:3px solid var(--clr-gold,#c9952a);outline-offset:4px}',
+    '.diat-live-speakers__img{display:block;width:100%;height:auto}',
+    '.diat-live-speakers__caption{margin:var(--sp-md,16px) 0 0;font:700 1.15rem/1.35 var(--ff-body,system-ui,sans-serif);color:var(--clr-indigo,#1a1a4e)}',
+
+    /* full-size image viewer for the speakers card */
+    '.diat-live-img-dlg{box-sizing:border-box;width:min(96vw,1200px);max-width:96vw;max-height:94vh;margin:auto;padding:14px 16px 18px;border:0;border-radius:var(--radius-lg,16px);background:var(--clr-indigo,#1a1a4e);color:#fff;font-family:var(--ff-body,system-ui,sans-serif);box-shadow:0 24px 80px rgba(0,0,0,.6)}',
+    '.diat-live-img-dlg::backdrop{background:rgba(8,8,28,.88)}',
+    '.diat-live-img-dlg__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}',
+    '.diat-live-img-dlg__title{margin:0;font:700 1rem/1.3 var(--ff-body,system-ui,sans-serif);color:#fff}',
+    '.diat-live-img-dlg__img{display:block;max-width:100%;max-height:calc(94vh - 88px);width:auto;height:auto;margin:0 auto;border-radius:10px}',
 
     /* the pop-up player used by the home page card */
     'html.diat-live-lock{overflow:hidden}',
@@ -261,6 +271,8 @@
       end: parseWhen(cfg.end),
       forced: forced,
       poster: webUrl(cfg.poster),
+      speakersImage: webUrl(cfg.speakers_image) || SPEAKERS_URL,
+      speakersCaption: (typeof cfg.speakers_caption === 'string' && cfg.speakers_caption.trim()) || SPEAKERS_CAPTION,
       note: typeof cfg.note === 'string' ? cfg.note.trim() : '',
       youtube: webUrl(cfg.youtube).indexOf('https://') === 0 ? webUrl(cfg.youtube) : '',
       test: false,                 /* a private test view (see testRequest) */
@@ -300,7 +312,7 @@
   function setPicture(img, ctx) {
     var want = ctx.poster || POSTER_URL;
     if (img.getAttribute('src') !== want) img.setAttribute('src', want);
-    img.alt = ctx.poster ? ctx.title : POSTER_ALT;
+    img.alt = (ctx.poster && ctx.poster !== POSTER_URL) ? ctx.title : POSTER_ALT;
   }
 
   function whenText(ctx) {
@@ -412,6 +424,50 @@
     ui.foot.appendChild(actionLinks(ctx, 'Open on YouTube'));
     document.documentElement.classList.add('diat-live-lock');
     dlg.showModal();
+  }
+
+  /* ------------------------------------------- full-size image modal (speakers card) */
+  var imgDlg = null, imgUi = null;
+
+  function ensureImageDialog() {
+    if (imgDlg) return;
+    imgDlg = el('dialog', 'diat-live-img-dlg');
+    imgDlg.setAttribute('aria-labelledby', 'diat-live-img-dlg-title');
+    var head = el('div', 'diat-live-img-dlg__head');
+    var title = el('h2', 'diat-live-img-dlg__title');
+    title.id = 'diat-live-img-dlg-title';
+    var close = el('button', 'diat-live-dlg__close', '\u00D7');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close full-size image');
+    head.appendChild(title);
+    head.appendChild(close);
+    var pic = document.createElement('img');
+    pic.className = 'diat-live-img-dlg__img';
+    pic.draggable = false;
+    pic.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    imgDlg.appendChild(head);
+    imgDlg.appendChild(pic);
+    close.addEventListener('click', function () { imgDlg.close(); });
+    imgDlg.addEventListener('click', function (e) { if (e.target === imgDlg) imgDlg.close(); });
+    imgDlg.addEventListener('close', function () {
+      document.documentElement.classList.remove('diat-live-lock');
+    });
+    document.body.appendChild(imgDlg);
+    imgUi = { title: title, pic: pic };
+  }
+
+  function openImageModal(src, caption) {
+    if (!CAN_DIALOG) {
+      window.open(src, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    ensureImageDialog();
+    if (imgDlg.open) return;
+    imgUi.title.textContent = caption;
+    imgUi.pic.src = src;
+    imgUi.pic.alt = caption;
+    document.documentElement.classList.add('diat-live-lock');
+    imgDlg.showModal();
   }
 
   /* ---------------------------------------------- the card (home page row) */
@@ -567,24 +623,6 @@
   }
 
   /* the panel on the Community page: one row per month, with that month's events beside it */
-  /* Which month is highlighted (the gold chip): the current month, or the next month that has something in it.
-     It moves on by itself when a new month starts (Ghana time is GMT). After the last month nothing is highlighted.
-     If no month can be read from the dates (written some other way), the first one stays highlighted as before. */
-  var MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-
-  function highlightedGroup(p, nowMs) {
-    var d = new Date(nowMs), nowKey = d.getUTCFullYear() * 12 + d.getUTCMonth();
-    var best = -1, bestKey = 0, any = false;
-    for (var i = 0; i < p.groups.length; i++) {
-      var g = p.groups[i], m = g.mon ? MONTHS.indexOf(g.mon.toLowerCase()) : -1;
-      if (m < 0) continue;
-      any = true;
-      var key = parseInt(g.year, 10) * 12 + m;
-      if (key >= nowKey && (best < 0 || key < bestKey)) { best = i; bestKey = key; }
-    }
-    return any ? best : 0;
-  }
-
   function programmePanel(p, bare) {
     var box = el('section', 'diat-prog' + (bare ? ' diat-prog--bare' : ''));
     box.id = 'anniversary-programme';
@@ -596,10 +634,9 @@
     head.appendChild(h3);
     box.appendChild(head);
     var list = el('ol', 'diat-prog__list');
-    var hi = highlightedGroup(p, Date.now());
     for (var i = 0; i < p.groups.length; i++) {
       var g = p.groups[i];
-      var li = el('li', 'diat-prog__group' + (i === hi ? ' diat-prog__group--now' : ''));
+      var li = el('li', 'diat-prog__group');
       var chip = el('span', 'diat-prog__when');
       if (g.mon) {
         chip.appendChild(el('span', 'diat-prog__mon', g.mon));
@@ -623,6 +660,27 @@
     return box;
   }
 
+  function speakersCard(ctx) {
+    var fig = el('figure', 'diat-live-speakers');
+    var btn = el('button', 'diat-live-speakers__card');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'View full size: ' + ctx.speakersCaption);
+    var img = document.createElement('img');
+    img.className = 'diat-live-speakers__img';
+    img.src = ctx.speakersImage;
+    img.alt = ctx.speakersCaption;
+    img.loading = 'lazy';
+    img.draggable = false;
+    img.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    btn.addEventListener('click', function () {
+      openImageModal(ctx.speakersImage, ctx.speakersCaption);
+    });
+    btn.appendChild(img);
+    fig.appendChild(btn);
+    fig.appendChild(el('figcaption', 'diat-live-speakers__caption', ctx.speakersCaption));
+    return fig;
+  }
+
   /* ------------------------------------- the section (Community page) */
   function bandView(ctx, prog) {
     var sec = el('section', 'dept-section dept-section--earth diat-live-band');
@@ -640,7 +698,7 @@
     head.appendChild(rule);
     wrap.appendChild(head);
 
-    var grid = el('div', 'diat-live-grid' + (ctx && prog ? ' diat-live-grid--two' : ''));
+    var grid = el('div', 'diat-live-grid');
     var img, badge, ctaTxt, poster, when, local, note;
     if (ctx) {
       var main = el('div', 'diat-live-main');
@@ -670,6 +728,7 @@
       main.appendChild(stage);
       main.appendChild(meta);
       grid.appendChild(main);
+      if (ctx.speakersImage) grid.appendChild(speakersCard(ctx));
 
       if (ctx.id) {
         poster.addEventListener('click', function (e) {
